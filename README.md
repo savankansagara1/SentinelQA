@@ -202,7 +202,7 @@ copy .env.example .env
 Add one or more free-tier keys in `.env`:
 ```env
 GEMINI_API_KEYS=your_key_1,your_key_2
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 3. Build Frontend & Launch Application
