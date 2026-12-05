@@ -1,7 +1,7 @@
 # SentinelQA — Autonomous AI Visual & Functional Website QA Agent
 
 <p align="center">
-  <strong>An agentic, multimodal Website QA platform powered by Gemini 2.0 Flash, Playwright, FastAPI (SSE), and React.</strong>
+  <strong>An agentic, multimodal Website QA platform powered by Gemini (`gemini-3.5-flash-lite`), Playwright, FastAPI (SSE), and React.</strong>
 </p>
 
 SentinelQA replaces brittle, hardcoded QA scripts with an **autonomous AI QA engineer** operating in a bounded **Observe → Think → Act** loop. Given any URL, it crawls same-domain routes, runs deterministic browser inspection tools, captures multi-viewport screenshots, inspects pixels with **Gemini Vision**, and streams its live reasoning trace to a **React + Vite** dashboard before exporting executive **PDF, HTML, and JSON** reports.
@@ -32,7 +32,7 @@ flowchart TD
     Crawler -->|"Loaded Page"| Core["Agent Core (agent_core.py)"]
 
     Core <-->|"Function Calling Loop (max 10 steps/page)"| KeyPool["GeminiKeyPool (ai/key_pool.py)"]
-    KeyPool <-->|"Key Rotation on 429 / Error"| Gemini["Google Gemini 2.0 Flash API"]
+    KeyPool <-->|"Key Rotation on 429 / Error"| Gemini["Google Gemini API (gemini-3.5-flash-lite)"]
 
     Core -->|"9 Deterministic Tools"| Tools["ToolSession (tools/page_tools.py)"]
     Tools -->|"In-Page JS Probes"| DOM["INVENTORY_JS / OVERFLOW_JS / BOXES_JS / CONTRAST_JS"]
@@ -89,7 +89,7 @@ sequenceDiagram
 
 | Layer | Technology | Why It Was Chosen |
 | :--- | :--- | :--- |
-| **Agent & Vision** | `google-generativeai` (`gemini-2.0-flash`) | Native function-calling + multimodal image understanding in one low-latency, free-tier model. |
+| **Agent & Vision** | `google-generativeai` (`gemini-3.5-flash-lite` via `GEMINI_MODEL`) | Native function-calling + multimodal image understanding in one low-latency, free-tier model. |
 | **Browser Automation** | `playwright` (`1.49.0`, Headless Chromium) | Direct browser automation (no browser extension or Selenium required). Provides deterministic viewport resizing (`1366×768`, `768×1024`, `375×667`), in-page JS evaluation, console/network event hooks, full-page screenshots, and PDF export. |
 | **HTTP Probing** | `httpx` (ThreadPoolExecutor) | Fast concurrent `HEAD`/`GET` link reachability checks without spinning up extra browser tabs. |
 | **Backend API** | `FastAPI` + `Uvicorn` + `SSE` | Async HTTP with native `StreamingResponse` for real-time unidirectional agent trace streaming. |
