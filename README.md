@@ -90,7 +90,7 @@ sequenceDiagram
 | Layer | Technology | Why It Was Chosen |
 | :--- | :--- | :--- |
 | **Agent & Vision** | `google-generativeai` (`gemini-2.0-flash`) | Native function-calling + multimodal image understanding in one low-latency, free-tier model. |
-| **Browser Automation** | `playwright` (Headless Chromium) | Reliable cross-viewport rendering (`1366×768`, `768×1024`, `375×667`), real JS execution, and crisp PDF export. |
+| **Browser Automation** | `playwright` (`1.49.0`, Headless Chromium) | Direct browser automation (no browser extension or Selenium required). Provides deterministic viewport resizing (`1366×768`, `768×1024`, `375×667`), in-page JS evaluation, console/network event hooks, full-page screenshots, and PDF export. |
 | **HTTP Probing** | `httpx` (ThreadPoolExecutor) | Fast concurrent `HEAD`/`GET` link reachability checks without spinning up extra browser tabs. |
 | **Backend API** | `FastAPI` + `Uvicorn` + `SSE` | Async HTTP with native `StreamingResponse` for real-time unidirectional agent trace streaming. |
 | **Frontend SPA** | `React 18` + `Vite` + `lucide-react` | Componentized UI, real-time `EventSource` state management, SVG health gauge, and instant lightbox previews. |
