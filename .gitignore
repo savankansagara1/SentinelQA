@@ -1,0 +1,15 @@
+# Secrets (never commit real API keys)
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node / Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Generated reports & screenshots
+reports/
+*.pdf

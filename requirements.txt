@@ -1,0 +1,15 @@
+# ---- Core (required) ----
+playwright==1.49.0        # browser automation (the "hands and eyes")
+httpx==0.28.1             # fast HTTP checks for links/images
+jinja2==3.1.4             # HTML report templating
+
+# ---- AI provider (optional; agent falls back gracefully if absent) ----
+google-generativeai==0.8.3   # default provider: Gemini free tier
+
+# ---- Web dashboard (optional) ----
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+
+# ---- Nicer CLI output (optional) ----
+rich==13.9.4
